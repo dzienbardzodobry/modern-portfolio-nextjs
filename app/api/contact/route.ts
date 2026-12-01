@@ -53,12 +53,21 @@ function config() {
     throw new ContactError(503, "Formularz jest chwilowo niedostępny. Napisz bezpośrednio: jszkontakt495@gmail.com.");
   }
 
-  let origins: string[];
+let origins: string[];
   try {
+    const parseUrl = (name: string, raw: string) => {
+      try {
+        return new URL(raw);
+      } catch {
+        throw new Error(`${name} nie jest poprawnym URL (poczatek: "${raw.slice(0, 15)}")`);
+      }
+    };
+
     origins = originValue!.split(",").map((value) => {
-      const url = new URL(value.trim());
+      const trimmed = value.trim();
+      const url = parseUrl("CONTACT_ALLOWED_ORIGINS", trimmed);
       if (!["https:", "http:"].includes(url.protocol) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
-        throw new Error(`Nieprawidlowy CONTACT_ALLOWED_ORIGINS: ${value.trim()}`);
+        throw new Error(`Nieprawidlowy CONTACT_ALLOWED_ORIGINS: ${trimmed}`);
       }
       if (process.env.NODE_ENV === "production" && url.protocol !== "https:") {
         throw new Error(`CONTACT_ALLOWED_ORIGINS wymaga https:// (jest ${url.protocol})`);
@@ -69,7 +78,7 @@ function config() {
     if (!EMAIL_PATTERN.test(user!) || user!.length > 254) {
       throw new Error("Nieprawidlowy format GMAIL_USER");
     }
-    if (new URL(redisUrl!).protocol !== "https:") {
+    if (parseUrl("UPSTASH_REDIS_REST_URL", redisUrl!).protocol !== "https:") {
       throw new Error("UPSTASH_REDIS_REST_URL musi zaczynac sie od https://");
     }
     if (process.env.NODE_ENV === "production" && /^(1x|2x|3x)0000000000000000000000000000000AA$/.test(secret!)) {
