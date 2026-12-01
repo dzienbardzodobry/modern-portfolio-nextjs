@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ContactForm from "./ContactForm";
 
 type DemoKey = "catering" | "beauty" | "local";
 type EstimateKind = "landing" | "web" | "mobile";
 
-const EMAIL = "jszewczyk728@gmail.com";
+const EMAIL = "jszkontakt495@gmail.com";
 
 const techStack = [
   "Next.js", "React", "TypeScript", "Kotlin", "Jetpack Compose",
@@ -172,7 +172,7 @@ function ProjectVisual({ type, accent }: { type: string; accent: string }) {
         <div className="flex items-center justify-between"><span className="text-[9px] font-black tracking-[.2em] text-purple-200/50">FORM.JSON</span><span className="h-2 w-2 rounded-full bg-purple-300 shadow-[0_0_12px_#bd8cff]" /></div>
         <div className="mt-5 grid grid-cols-[.72fr_1.28fr] gap-3">
           <div className="space-y-2 rounded-xl border border-white/8 bg-white/[.025] p-3">
-            {["name", "email", "message"].map((x, i) => <div key={x} className="rounded-md border border-purple-300/10 bg-black/15 px-2 py-2 text-[8px] text-white/45"><span className="text-purple-300">{i + 1}</span> &nbsp;{x}</div>)}
+            {["name", "email", "message"].map((x, i) => <div key={x} className="rounded-md border border-purple-300/10 bg-black/15 px-2 py-2 text-[8px] text-white/45"><span className="text-purple-300">{i + 1}</span>  {x}</div>)}
           </div>
           <div className="rounded-xl bg-[#f5f1fb] p-3 text-[#281f32]">
             <p className="text-[10px] font-black">Napisz do nas</p><p className="mt-1 text-[7px] opacity-50">Odpowiadamy w 24h.</p>
@@ -186,8 +186,8 @@ function ProjectVisual({ type, accent }: { type: string; accent: string }) {
     <div className="relative h-full min-h-56 overflow-hidden rounded-[22px] bg-[#0b1515] p-5">
       <div className="relative flex items-center justify-between text-[9px] font-black tracking-[.2em] text-emerald-200/50"><span>ECU // LIVE</span><span>66 Hz</span></div>
       <div className="relative mt-7 grid grid-cols-2 gap-3">
-        {[["RPM", "914"], ["TEMP", "90°C"], ["BOOST", "0.39"], ["LAMBDA", "0.46"]].map(([k,v], i) => (
-          <div key={k} className="rounded-xl border border-emerald-200/10 bg-black/20 p-3"><p className="text-[8px] tracking-widest text-emerald-100/40">{k}</p><p className="mt-2 text-xl font-black text-emerald-100">{v}</p><div className="mt-2 flex h-4 items-end gap-0.5">{[7,12,8,15,10,14,9,16,11,13].map((h,j)=><span key={j} className="w-full rounded-t-sm bg-emerald-300/40" style={{height: `${Math.max(3,h+(i*2))}px`}} />)}</div></div>
+        {[["RPM", "914"], ["TEMP", "90°C"], ["BOOST", "0.39"], ["LAMBDA", "0.46"]].map(([k, v], i) => (
+          <div key={k} className="rounded-xl border border-emerald-200/10 bg-black/20 p-3"><p className="text-[8px] tracking-widest text-emerald-100/40">{k}</p><p className="mt-2 text-xl font-black text-emerald-100">{v}</p><div className="mt-2 flex h-4 items-end gap-0.5">{[7, 12, 8, 15, 10, 14, 9, 16, 11, 13].map((h, j) => <span key={j} className="w-full rounded-t-sm bg-emerald-300/40" style={{ height: `${Math.max(3, h + (i * 2))}px` }} />)}</div></div>
         ))}
       </div>
     </div>
@@ -275,7 +275,6 @@ export default function PortfolioClient() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [demo, setDemo] = useState<DemoKey>("catering");
-  const [contactOpen, setContactOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [mobileApp, setMobileApp] = useState<"eco" | "football">("eco");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -283,21 +282,31 @@ export default function PortfolioClient() {
   const [includeCms, setIncludeCms] = useState(false);
   const [includeAi, setIncludeAi] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setContactOpen(false); setTerminalOpen(false); setMenuOpen(false); }
+      if (event.key === "Escape") {
+        if (!contactSending) setContactOpen(false);
+        setTerminalOpen(false);
+        setMenuOpen(false);
+      }
     };
     document.body.style.overflow = contactOpen || terminalOpen ? "hidden" : "";
     window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [contactOpen, terminalOpen]);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [contactOpen, terminalOpen, contactSending]);
 
   const estimate = useMemo(() => {
     const base: Record<EstimateKind, { price: number; days: number; label: string }> = {
@@ -309,14 +318,12 @@ export default function PortfolioClient() {
     return { price: selected.price + (includeCms ? 800 : 0) + (includeAi ? 1500 : 0), days: selected.days + (includeCms ? 3 : 0) + (includeAi ? 5 : 0), label: selected.label };
   }, [estimateKind, includeCms, includeAi]);
 
-  const openContact = (message: string) => { setFormData((prev) => ({ ...prev, message })); setContactOpen(true); setMenuOpen(false); };
-  const submitContact = (event: FormEvent) => {
-    event.preventDefault();
-    const subject = encodeURIComponent(`Zapytanie o projekt — ${formData.name}`);
-    const body = encodeURIComponent(`Cześć Jakub,\n\nNazywam się ${formData.name}.\nKontakt: ${formData.email}\n\n${formData.message}`);
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setContactOpen(false);
+  const openContact = (message: string) => {
+    setFormData((prev) => ({ ...prev, message }));
+    setContactOpen(true);
+    setMenuOpen(false);
   };
+
   const handlePointer = (event: React.PointerEvent<HTMLElement>) => {
     rootRef.current?.style.setProperty("--pointer-x", `${event.clientX}px`);
     rootRef.current?.style.setProperty("--pointer-y", `${event.clientY + window.scrollY}px`);
@@ -395,7 +402,39 @@ export default function PortfolioClient() {
 
       {scrolled && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#131516]/85 text-white shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white hover:text-black" aria-label="Wróć na górę"><ArrowIcon className="h-4 w-4 -rotate-90" /></button>}
 
-      {contactOpen && <div className="modal-backdrop fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="contact-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setContactOpen(false); }}><div className="modal-card scrollbar-thin max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-[30px] border border-white/10 bg-[#121416] p-6 shadow-2xl sm:p-8"><div className="flex items-start justify-between gap-5"><div><span className="eyebrow">Bezpłatna rozmowa</span><h2 id="contact-title" className="display mt-5 text-4xl">Opowiedz mi o pomyśle.</h2><p className="mt-3 text-xs leading-5 text-white/42">Formularz otworzy gotową wiadomość w Twojej aplikacji pocztowej.</p></div><button type="button" onClick={() => setContactOpen(false)} className="rounded-full border border-white/10 p-2 text-white/45 hover:text-white" aria-label="Zamknij formularz"><CloseIcon /></button></div><form onSubmit={submitContact} className="mt-7 space-y-4"><label className="block"><span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-white/38">Imię lub firma</span><input required value={formData.name} onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))} placeholder="np. Anna / Dobry Catering" className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none placeholder:text-white/20 focus:border-[#c7ff4a]/45" /></label><label className="block"><span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-white/38">Adres e-mail</span><input required type="email" value={formData.email} onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))} placeholder="kontakt@twojafirma.pl" className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none placeholder:text-white/20 focus:border-[#c7ff4a]/45" /></label><label className="block"><span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-white/38">Kilka słów o projekcie</span><textarea required rows={6} value={formData.message} onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))} className="w-full resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm leading-6 text-white outline-none placeholder:text-white/20 focus:border-[#c7ff4a]/45" /></label><button type="submit" className="btn-primary w-full">Otwórz wiadomość e-mail <ArrowIcon className="h-4 w-4" /></button></form></div></div>}
+      {contactOpen && (
+        <div
+          className="modal-backdrop fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-title"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !contactSending) setContactOpen(false);
+          }}
+        >
+          <div className="modal-card scrollbar-thin max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-[30px] border border-white/10 bg-[#121416] p-6 shadow-2xl sm:p-8">
+            <div className="flex items-start justify-between gap-5">
+              <div>
+                <span className="eyebrow">Bezpłatna rozmowa</span>
+                <h2 id="contact-title" className="display mt-5 text-4xl">Opowiedz mi o pomyśle.</h2>
+                <p className="mt-3 text-xs leading-5 text-white/42">
+                  Wiadomość trafi bezpośrednio na moją skrzynkę. Odpowiem na podany adres e-mail.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={contactSending}
+                onClick={() => setContactOpen(false)}
+                className="rounded-full border border-white/10 p-2 text-white/45 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Zamknij formularz"
+              >
+                <CloseIcon />
+              </button>
+            </div>
+            <ContactForm value={formData} onChange={setFormData} onBusyChange={setContactSending} />
+          </div>
+        </div>
+      )}
 
       <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
     </main>
