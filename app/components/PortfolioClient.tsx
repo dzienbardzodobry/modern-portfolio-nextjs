@@ -1165,6 +1165,20 @@ export default function PortfolioClient() {
               </motion.article>
             ))}
           </div>
+           <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[30px] border border-[#c7ff4a]/25 bg-white/[.025] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <span className="font-mono text-[10px] font-black uppercase tracking-[.18em] text-[#c7ff4a]">
+                Hardware & CAD Lab
+              </span>
+              <h3 className="display mt-2 text-2xl sm:text-3xl">Projektowanie 3D i wydruki funkcjonalne</h3>
+              <p className="mt-2 max-w-xl text-sm text-white/50">
+                Obejrzyj moje modele 3D na żywo w przeglądarce — od części zamiennych po uchwyty warsztatowe — albo zamów własny projekt.
+              </p>
+            </div>
+            <Link href="/druk-3d" className="btn-primary shrink-0">
+              Otwórz galerię 3D <ArrowIcon className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -1265,20 +1279,6 @@ export default function PortfolioClient() {
                 </div>
               </motion.article>
             ))}
-          </div>
-          <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[30px] border border-[#c7ff4a]/25 bg-white/[.025] p-6 sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <span className="font-mono text-[10px] font-black uppercase tracking-[.18em] text-[#c7ff4a]">
-                Hardware & CAD Lab
-              </span>
-              <h3 className="display mt-2 text-2xl sm:text-3xl">Projektowanie 3D i wydruki funkcjonalne</h3>
-              <p className="mt-2 max-w-xl text-sm text-white/50">
-                Obejrzyj moje modele 3D na żywo w przeglądarce — od części zamiennych po uchwyty warsztatowe — albo zamów własny projekt.
-              </p>
-            </div>
-            <Link href="/druk-3d" className="btn-primary shrink-0">
-              Otwórz galerię 3D <ArrowIcon className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>
