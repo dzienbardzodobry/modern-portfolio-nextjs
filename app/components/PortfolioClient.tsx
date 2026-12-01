@@ -289,7 +289,7 @@ function ProjectVisual({ type, accent }: { type: string; accent: string }) {
           </div>
           <div className="rounded-xl bg-[#f5f1fb] p-3 text-[#281f32] transition duration-500 group-hover:-translate-y-0.5">
             <p className="text-[10px] font-black">Napisz do nas</p>
-            <p className="mt-1 text-[7px] opacity-50">Odpowiadamy w 24h.</p>
+            <p className="mt-1 text-[7px] opacity-50">Odpowiadam w 24h.</p>
             <div className="mt-3 space-y-2">
               <div className="h-6 rounded-md border border-black/10 bg-white" />
               <div className="h-10 rounded-md border border-black/10 bg-white" />
@@ -956,6 +956,7 @@ export default function PortfolioClient() {
             <a href="#uslugi" className="text-xs font-bold text-white/55 transition hover:text-white">Usługi</a>
             <a href="#wycena" className="text-xs font-bold text-white/55 transition hover:text-white">Wycena</a>
             <a href="#proces" className="text-xs font-bold text-white/55 transition hover:text-white">Jak pracuję</a>
+            <Link href="/druk-3d" className="text-xs font-bold text-[#c7ff4a] transition hover:text-white">Druk 3D & CAD</Link>
           </nav>
           <div className="hidden items-center gap-4 sm:flex">
             <span className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/45 md:flex">
@@ -989,7 +990,7 @@ export default function PortfolioClient() {
               className="shell mt-3 rounded-2xl border border-white/10 bg-[#111315] p-4 shadow-2xl sm:hidden"
             >
               <nav className="grid gap-1" aria-label="Menu mobilne">
-                {[["#projekty", "Projekty"], ["#uslugi", "Usługi"], ["#wycena", "Wycena"], ["#proces", "Jak pracuję"]].map(([href, label]) => (
+                {[["#projekty", "Projekty"], ["#uslugi", "Usługi"], ["#wycena", "Wycena"], ["#proces", "Jak pracuję"], ["#druk-3d", "Druk 3D & CAD"]].map(([href, label]) => (
                   <a key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-bold text-white/70 hover:bg-white/5 hover:text-white">
                     {label}
                   </a>
@@ -1223,6 +1224,7 @@ export default function PortfolioClient() {
           </motion.div>
         </div>
       </section>
+      
 
       <section id="uslugi" className="py-24 sm:py-32">
         <div className="shell">
@@ -1263,6 +1265,20 @@ export default function PortfolioClient() {
                 </div>
               </motion.article>
             ))}
+          </div>
+          <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[30px] border border-[#c7ff4a]/25 bg-white/[.025] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <span className="font-mono text-[10px] font-black uppercase tracking-[.18em] text-[#c7ff4a]">
+                Hardware & CAD Lab
+              </span>
+              <h3 className="display mt-2 text-2xl sm:text-3xl">Projektowanie 3D i wydruki funkcjonalne</h3>
+              <p className="mt-2 max-w-xl text-sm text-white/50">
+                Obejrzyj moje modele 3D na żywo w przeglądarce — od części zamiennych po uchwyty warsztatowe — albo zamów własny projekt.
+              </p>
+            </div>
+            <Link href="/druk-3d" className="btn-primary shrink-0">
+              Otwórz galerię 3D <ArrowIcon className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -1477,6 +1493,7 @@ export default function PortfolioClient() {
               <Link href="/kreator-formularzy" className="hover:text-white">Kreator UI</Link>
               <Link href="/konfigurator" className="hover:text-white">Konfigurator PC</Link>
               <Link href="/telemetria" className="hover:text-white">Telemetria ECU</Link>
+              <Link href="/druk-3d" className="hover:text-white">Druk 3D & CAD</Link>
             </div>
           </div>
           <div>

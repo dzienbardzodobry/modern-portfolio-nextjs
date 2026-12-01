@@ -171,33 +171,42 @@ export default function ContactForm({
         </div>
       </fieldset>
 
-      {siteKey ? (
-        <Turnstile
-          ref={widget}
-          siteKey={siteKey}
-          options={{ action: "contact", theme: "dark", language: "pl", size: "compact", refreshExpired: "auto" }}
-          scriptOptions={{
-            onError: () => setCaptchaError("Nie udało się wczytać weryfikacji. Sprawdź połączenie lub odśwież stronę."),
-          }}
-          onSuccess={(nextToken) => {
-            setToken(nextToken);
-            setCaptchaError("");
-          }}
-          onExpire={() => setToken("")}
-          onTimeout={() => {
-            setToken("");
-            setCaptchaError("Weryfikacja wygasła. Spróbuj ponownie.");
-          }}
-          onError={() => {
-            setToken("");
-            setCaptchaError("Nie udało się uruchomić weryfikacji. Sprawdź połączenie lub odśwież stronę.");
-          }}
-          onUnsupported={() => {
-            setToken("");
-            setCaptchaError("Ta przeglądarka nie obsługuje weryfikacji. Spróbuj w innej przeglądarce.");
-          }}
-        />
-      ) : (
+    {siteKey ? (
+            <div className="w-full overflow-hidden rounded-xl">
+            <Turnstile
+                ref={widget}
+                siteKey={siteKey}
+                className="w-full"
+                options={{
+                action: "contact",
+                theme: "dark",
+                language: "pl",
+                size: "flexible",
+                refreshExpired: "auto",
+                }}
+                scriptOptions={{
+                onError: () => setCaptchaError("Nie udało się wczytać weryfikacji. Sprawdź połączenie lub odśwież stronę."),
+                }}
+                onSuccess={(nextToken) => {
+                setToken(nextToken);
+                setCaptchaError("");
+                }}
+                onExpire={() => setToken("")}
+                onTimeout={() => {
+                setToken("");
+                setCaptchaError("Weryfikacja wygasła. Spróbuj ponownie.");
+                }}
+                onError={() => {
+                setToken("");
+                setCaptchaError("Nie udało się uruchomić weryfikacji. Sprawdź połączenie lub odśwież stronę.");
+                }}
+                onUnsupported={() => {
+                setToken("");
+                setCaptchaError("Ta przeglądarka nie obsługuje weryfikacji. Spróbuj w innej przeglądarce.");
+                }}
+            />
+            </div>
+        ) : (
         <p role="alert" className="text-sm text-amber-200">
           Formularz jest chwilowo niedostępny. Napisz bezpośrednio: jszkontakt495@gmail.com
         </p>
